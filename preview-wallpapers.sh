@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Preview the candidates on Hyprpaper until Ctrl+C.
+# Preview the collection on Hyprpaper until Ctrl+C.
 set -eu
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-# cd -- "$(dirname -- "${BASH_SOURCE[0]}")/candidates"
 shopt -s nullglob nocaseglob
 active=$(hyprctl hyprpaper listactive)
 declare -A originals=()
@@ -44,7 +43,7 @@ while :; do
     sleep 5
   done
   if ((! shown)); then
-    echo 'No candidate images found.' >&2
+    echo 'No wallpaper images found.' >&2
     exit 1
   fi
 done
